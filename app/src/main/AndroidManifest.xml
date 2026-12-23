@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 微生活微信绑定：等待授权期间用前台服务保住本机回调端口 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 课前 / 考试 / 图书馆提醒（2.2.9）：提前 15 分钟的一次性闹钟。
+         用户在系统「闹钟和提醒」里随时可以收回；收回后退回 setAndAllowWhileIdle（提醒窗口有 15 分钟，
+         晚到十分钟仍在窗口内，照样会发出来）。不声明 USE_EXACT_ALARM：那个安装即授予、用户不可关，
+         且 Play 政策限定给闹钟/日历类应用。 -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- 网络恢复回调：断网期间积压的更新埋点/统计在连上网后补发（ConnectivityFlush） -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Android 17+ 本地网络保护（App target 37+ 才需要）：微生活微信绑定要在手机局域网 IP 上接收 OAuth 回调。
+         当前 target 36 在 Android 17 走 INTERNET 隐式授权，Android 16 本地网络默认开放；
+         提前声明，等 target 升到 37 时由 WslLocalNetworkAccess 在运行时申请。 -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <!-- 淋浴：扫码绑定水控器（只扫设备二维码，不拍照/不录像） -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <!-- 应用内更新：下载完成后调系统安装器（用户仍需在系统界面手动确认） -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- 桌面小部件：开机后重排课间刷新（WidgetSystemReceiver） -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- MIUI / HyperOS 兼容：桌面启动器处理 requestPinAppWidget 时会检查这个权限
+         （logcat: AddItemActivity-PinShortcutRequestUtils: add widget failed, <pkg> has no permission）。
+         不声明时权限管理里连「桌面快捷方式」开关都不会出现。AOSP 不需要它；
+         该权限是 normal，安装即授予，但小米仍可能默认关掉对应 AppOps，需要用户手动允许。 -->
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
+
+    <!-- 图书馆座位签到：接口只上报「人↔座位」距离，必须现场定位才能如实计算（只在点签到时申请） -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <!-- Android 11+ 包可见性：反馈页要查询/唤起 QQ 群卡片 -->
+    <queries>
+        <package android:name="com.tencent.mobileqq" />
+        <package android:name="com.tencent.tim" />
+        <package android:name="com.tencent.mobileqqi" />
+        <!-- 淋浴：钱包充值跳官方趣智校园 App（Android 11+ 包可见性） -->
+        <package android:name="com.klcxkj.zqxy" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="mqqapi" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CoVision">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@style/Theme.CoVision"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 淋浴：扫水控器二维码，返回 snCode；不导出 -->
+        <activity
+            android:name=".ui.shower.QrScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+
+        <!-- 顺丰 MIMP 官方登录页：独立 Activity 承载 WebView，登录成功后回传 Cookie -->
+        <activity
+            android:name=".ui.yishoufa.SfLoginActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+
+        <!-- 淘宝身份码全屏横屏：官方页 + 条码居中，不点放大 -->
+        <activity
+            android:name=".ui.pickup.CainiaoCodeLandscapeActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+
+        <!-- 微生活微信绑定：前台服务持有回调端口，App 退到后台仍能收到 code 并立即换 openid -->
+        <service
+            android:name=".core.wsl.auth.WslBindService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:stopWithTask="false">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="川师微生活微信授权回调" />
+        </service>
+
+        <!-- 取件通知监听（2.2.5）：六家里拼多多 / 抖音商城 / 得物在 App 内读不到取件码，
+             通知正文是唯一覆盖全部六家的来源。只认白名单包名，只存解析出的码。
+             权限由用户在系统「通知使用权」里授予，App 只能引导跳转（Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS）。
+             见 core/pickup/PickupNotifyListener.kt 与 PRIVACY.md。 -->
+        <service
+            android:name=".core.pickup.PickupNotifyListener"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- 安装包在 cacheDir/updates/，只能通过 content:// 交给系统安装器（file:// 会被系统拒绝） -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/update_paths" />
+        </provider>
+
+        <!--
+          桌面小部件「今日课程」（4×2）。
+          exported=false：AppWidget 的广播由系统显式投递，系统不受该属性限制，
+          其它 App 也无法伪造一次更新把卡片刷成空白。
+        -->
+        <receiver
+            android:name=".ui.widget.StudyWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_study_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/study_widget_info" />
+        </receiver>
+
+        <!--
+          桌面小部件「今日课程 · 2×2」：可视两节，课内可上下滑动。
+          与 4×2 卡共用课间刷新任务；移除其中一张不会停掉另一张的刷新。
+        -->
+        <receiver
+            android:name=".ui.widget.StudyWidget2x2Receiver"
+            android:exported="false"
+            android:label="@string/widget_study_2x2_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/study_widget_2x2_info" />
+        </receiver>
+
+        <!-- 开机 / 改时间 / 改时区：重排课间刷新任务（这三个广播在隐式广播豁免名单里） -->
+        <receiver
+            android:name=".ui.widget.WidgetSystemReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 课前 / 考试 / 图书馆提醒（2.2.9）。
+             刻意不复用上面的 WidgetSystemReceiver：那个的语义是「小部件重画」，
+             把提醒塞进去，将来删掉小部件会连带把提醒一起带走。
+             单次闹钟在开机、改时间、改时区、覆盖安装之后系统不保证还留着，所以五条都听。 -->
+        <receiver
+            android:name=".ui.remind.ReminderReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

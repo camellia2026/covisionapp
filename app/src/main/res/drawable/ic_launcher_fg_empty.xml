@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  自适应图标的前景槽位（2.2.8，故意留空）。
+
+  为什么还要留一个空的前景：`<adaptive-icon>` 要求 foreground 存在，且按规范前景只画
+  中心 66dp 安全区 —— 把头像图放进前景会被系统缩小、四周露出背景。头像铺满整个图标才是
+  这一版想要的观感，所以图放 background，前景放一层全透明矢量占位。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,0h108v108h-108z" />
+</vector>

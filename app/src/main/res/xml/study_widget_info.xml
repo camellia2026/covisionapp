@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  4×2「今日课程」小部件：页头 + 今日课程时间轴，页内滚动。
+  Glance 要求 initialLayout 指向库自带的加载布局，真正的界面由 Glance 渲染。
+
+  previewLayout 只有 Android 12+ 且实现了该接口的启动器才用；华为/荣耀「服务卡片」、
+  部分 vivo 选择器只认 previewImage，所以两张图都要给（PNG 是静态示意，不读课表）。
+
+  updatePeriodMillis 只做 OEM 保底：精确的课间刷新仍由 WorkManager 负责，
+  但华为/小米等省电策略会延迟 deferrable 任务，系统周期唤醒至少让卡片不会长期停在旧状态。
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="250dp"
+    android:minResizeHeight="110dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:maxResizeWidth="400dp"
+    android:maxResizeHeight="250dp"
+    android:updatePeriodMillis="1800000"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:description="@string/widget_study_description"
+    android:previewImage="@drawable/widget_preview_4x2"
+    android:previewLayout="@layout/study_widget_preview"
+    android:initialLayout="@layout/glance_default_loading_layout" />

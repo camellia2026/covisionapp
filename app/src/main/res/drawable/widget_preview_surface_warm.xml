@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 小部件选择器预览底：暖纸面按系统小部件圆角裁切，避免预览四角出现方角色块 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FFF7F6F1" />
+    <corners android:radius="@android:dimen/system_app_widget_background_radius" />
+</shape>

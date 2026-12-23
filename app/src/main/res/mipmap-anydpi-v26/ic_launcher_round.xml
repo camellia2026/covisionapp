@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  占位图标（2.2.8）：直接用 AI 助手的头像图铺满整个图标。
+
+  与 2.0.1–2.2.7 的五瓣山茶花不同，这一版**没有 `<monochrome>` 层** —— 用户确认先不做的
+  主题图标适配：留着山茶花剪影会让「开主题图标」的用户看到一个和彩色图标不同的图形。
+  以后重新设计正式图标时，整个文件一起换，并把 `ic_launcher_photo.webp` 删掉。
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_photo" />
+    <foreground android:drawable="@drawable/ic_launcher_fg_empty" />
+</adaptive-icon>

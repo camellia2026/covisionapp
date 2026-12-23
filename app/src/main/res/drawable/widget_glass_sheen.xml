@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  玻璃卡面第二层：顶部高光。竖向白色 8% → 透明。
+  只用白色 alpha，不写死主题色——深浅色都由下层 surface 决定。
+  对应 COUI CouiFloatingMaterial 的 secondColor(White α=0.28/0.22) 思路（小部件里降一档）。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:endColor="#00FFFFFF"
+        android:startColor="#14FFFFFF" />
+</shape>

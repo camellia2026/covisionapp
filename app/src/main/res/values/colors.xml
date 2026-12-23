@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 小部件选择器预览（previewLayout）用的颜色。深色版在 values-night/colors.xml。
+     预览是纯静态示意，不读课表也不读主题；用资源而不是布局里写字面量，是为了让
+     Android 12+ 的深色桌面拿到一套深色预览（2.2.4）。 -->
+<resources>
+    <color name="widget_preview_text">#FF1A2430</color>
+    <color name="widget_preview_text_muted">#FF6B6F73</color>
+    <color name="widget_preview_accent">#FF0080FF</color>
+    <color name="widget_preview_axis">#FFD8DCDF</color>
+
+    <!-- 窗口底色（2.2.6）：Compose 首帧之前的那一层。
+         必须与 ui/theme/CamelliaScheme.kt 的 CamelliaBrand.Petal 同值（#F5F7F5）。 -->
+    <color name="window_background">#FFF5F7F5</color>
+</resources>

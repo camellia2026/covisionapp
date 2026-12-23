@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">玩转川狮</string>
+
+    <!-- 桌面小部件「今日课程」（4×2） -->
+    <string name="widget_study_label">今日课程</string>
+    <string name="widget_study_description">4×2 卡片：今日课程时间轴，按时间排列，点按打开课表</string>
+    <string name="widget_state_login">登录后查看今日课程</string>
+    <string name="widget_state_login_hint">点按打开 App</string>
+    <string name="widget_state_no_snapshot">还没有课表</string>
+    <string name="widget_state_no_snapshot_hint">打开 App 同步一次</string>
+    <string name="widget_state_free">今天没有课</string>
+    <string name="widget_state_free_hint">点按查看本周课表</string>
+
+    <!-- 桌面小部件「今日课程 · 2×2」（今日全部课程，可滑动） -->
+    <string name="widget_study_2x2_label">今日课程 · 2×2</string>
+    <string name="widget_study_2x2_description">2×2 卡片：今日课程，可上下滑动</string>
+</resources>

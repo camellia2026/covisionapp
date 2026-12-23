@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  2×2 课程卡选择器预览：标题 + 今日课程（可视两节，可上下滑动）。
+  静态示意，与运行时 Glance 渲染无关；第一门是当前/下一节，带浅蓝底。
+  课名/教室均为虚构示例，不使用真实课表。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_preview_surface_white"
+    android:orientation="vertical"
+    android:padding="6dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:text="第8周 周二"
+            android:textColor="@color/widget_preview_text"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/widget_preview_badge"
+            android:maxLines="1"
+            android:paddingHorizontal="5dp"
+            android:paddingVertical="1dp"
+            android:text="2 节"
+            android:textColor="@color/widget_preview_accent"
+            android:textSize="8sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="3dp"
+        android:background="@drawable/widget_preview_active_row"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingHorizontal="5dp"
+        android:paddingVertical="2dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text="沟通与写作"
+            android:textColor="@color/widget_preview_accent"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text="08:10  A-101  第1-2节"
+            android:textColor="@color/widget_preview_text_muted"
+            android:textSize="8sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="2dp"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingHorizontal="5dp"
+        android:paddingVertical="2dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text="中国近代史"
+            android:textColor="@color/widget_preview_text"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text="10:10  B-202  第3-4节"
+            android:textColor="@color/widget_preview_text_muted"
+            android:textSize="8sp" />
+    </LinearLayout>
+</LinearLayout>

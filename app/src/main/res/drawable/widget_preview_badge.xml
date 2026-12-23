@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 选择器预览里的节数胶囊：primary 12% 底、8dp 圆角 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FFE0F0FF" />
+    <corners android:radius="8dp" />
+</shape>

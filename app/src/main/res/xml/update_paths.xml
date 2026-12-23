@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider 可共享目录：只暴露具体子目录，不暴露整个 cache / 内部文件区 -->
+<paths>
+    <cache-path name="updates" path="updates/" />
+    <!-- 保存的证明 PDF（API 26–28 落应用外部文件目录，无法走 MediaStore） -->
+    <external-files-path name="app_downloads" path="Download/" />
+    <!-- getExternalFilesDir 为 null 时的内部回退目录（filesDir/Download） -->
+    <files-path name="app_downloads_internal" path="Download/" />
+</paths>

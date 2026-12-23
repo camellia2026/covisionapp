@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 深色桌面上的预览配色：文字提亮、强调色提亮一档，轴线降到几乎看不见 -->
+<resources>
+    <color name="widget_preview_text">#FFE8EAED</color>
+    <color name="widget_preview_text_muted">#FF9AA0A6</color>
+    <color name="widget_preview_accent">#FF5AB0FF</color>
+    <color name="widget_preview_axis">#FF3A3F45</color>
+
+    <!-- 窗口底色（2.2.6）。必须与 CamelliaBrand.Night 同值（#0E1512）。 -->
+    <color name="window_background">#FF0E1512</color>
+</resources>

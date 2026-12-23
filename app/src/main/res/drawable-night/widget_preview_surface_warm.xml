@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 深色下的预览底：暖纸面换成墨面（与 App 内深色卡面同色系），仍按系统小部件圆角裁切 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FF15171A" />
+    <corners android:radius="@android:dimen/system_app_widget_background_radius" />
+</shape>

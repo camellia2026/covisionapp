@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 深色窗口底色。与 values/themes.xml 同构，颜色资源自带夜间变体，见 values-night/colors.xml。 -->
+<resources>
+    <style name="Theme.CoVision" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+</resources>

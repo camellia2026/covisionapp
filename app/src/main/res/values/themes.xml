@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  应用主题（2.2.6）。
+
+  为什么需要这一层：在此之前 application / MainActivity 直接挂
+  `@android:style/Theme.Material.Light.NoActionBar`，没有 windowBackground ——
+  Compose 画出第一帧之前窗口就是一整块白，深色模式下也白。冷启动因此像「白屏一下」。
+
+  这里只做一件事：把窗口底色设成与 Compose 主题的 background 同值，
+  首帧之前看到的就是应用自己的页底色，首帧落下时不会有颜色跳变。
+
+  取值必须与 `ui/theme/CamelliaScheme.kt` 的 CamelliaBrand.Petal（浅色 #F5F7F5）/
+  CamelliaBrand.Night（深色 #0E1512）一致 —— 那边是 Kotlin 常量，这边是资源，
+  是**同值双写**，改色时两处一起改。深色变体在 values-night/themes.xml。
+-->
+<resources>
+    <style name="Theme.CoVision" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+</resources>

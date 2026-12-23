@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- 拼多多：手推车（团购语义）。2.2.5 重绘——原版是一条 6 段细节极密的路径，
+         缩到 24dp 会糊成一团；这里按同一套 48 viewport / 2px / round 线稿简化。 -->
+    <path android:fillColor="#00000000" android:strokeColor="#FF000000" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M7 12h5l4.5 19h18l3.5-14H14"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FF000000" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M18.5 36a2.5 2.5 0 1 1 0 .01M33.5 36a2.5 2.5 0 1 1 0 .01"/>
+</vector>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 选择器预览里的当前行底：primary 12% 压白面（OfficialLight primaryContainer 近似） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FFE0F0FF" />
+    <corners android:radius="10dp" />
+</shape>

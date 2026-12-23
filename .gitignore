@@ -1,0 +1,43 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+# 构建产物
+*.apk
+*.aab
+release-out/
+# 文档临时备份
+*.bak-*
+# release 签名密钥（不入版本控制）
+keystore.properties
+*.jks
+# 本机快捷方式（含 WSL 绝对路径）
+*.lnk
+# Python 字节码
+__pycache__/
+*.pyc
+
+# 本机构建缓存与日志（不入版本控制）
+.work/
+
+# ── 本机工作区资料（2.2.21 公测版剔除）──────────────────────────────────────
+# 这些是本地草稿、环境排查记录与历史发布快照，不是产品的一部分：
+#   ai人设/     人设设计草稿（CamelliaView.kt 未被任何代码引用）+ docx
+#   assets/     设计稿原图（art/ 不参与打包，APK 里的头像是 res/drawable-nodpi/）
+#   技术储备/   第三方客户端的对照笔记
+#   dist/       历史更新清单与本地 APK 归档（APK 已被 *.apk 挡住，清单是发布记录）
+#   docs/*.docx / docs/2.2.11-后端环境报告.md / docs/ai-service/
+#               环境报告里有服务器 IP 与 SSH 用法，不该随仓库走
+#               （已有的事实源是 ENVIRONMENT.md / RELAY.md / UPDATE.md）
+ai人设/
+assets/art/
+技术储备/
+dist/
+docs/2.2.11-后端环境报告.md
+docs/2.2.11-后端环境报告.docx
+docs/ai-service/

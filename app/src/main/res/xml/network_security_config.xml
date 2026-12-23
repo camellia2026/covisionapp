@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 教务主机仅 HTTP（202.115.194.60 / 遂宁课表），逐域放行明文；其余默认禁明文。
+     authserver.sicnu.edu.cn 在 SSO 重定向链中走 HTTP（302 跳到 http://authserver...），需放行。
+     凭据实际经 https 登录页传输，不受影响。
+     川师微生活（saas-wap / saas-api）主体是 https，但其子应用混有 http 资源与 http 子站，
+     WebView 侧配合 MIXED_CONTENT_COMPATIBILITY_MODE 使用；遇到新的 http 子站再加一行。 -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">202.115.194.60</domain>
+        <domain includeSubdomains="false">jwcxk.sicnu.edu.cn</domain>
+        <domain includeSubdomains="false">authserver.sicnu.edu.cn</domain>
+        <domain includeSubdomains="true">saas-wap.sicnu.edu.cn</domain>
+        <domain includeSubdomains="false">saas-api.sicnu.edu.cn</domain>
+        <domain includeSubdomains="false">data-management-wap.sicnu.edu.cn</domain>
+        <!-- 2.2.4：本机模型（Ollama / LM Studio）只监听回环地址，且只提供明文 HTTP。
+             这里刻意只放行这三个回环写法，不放行 192.168.* / 10.* ——
+             允许私网明文等于把「正式版禁止明文」这条整体作废。 -->
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

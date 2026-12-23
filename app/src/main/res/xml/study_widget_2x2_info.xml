@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  2×2「今日课程 · 2×2」小部件：可视两节，课内可上下滑动查看更多。
+  Glance 要求 initialLayout 指向库自带的加载布局，真正的界面由 Glance 渲染。
+
+  尺寸必须用 Android 的 70×n−30 公式：2 格 = 110dp，3 格 = 180dp。
+  旧值 150dp 落在 2 与 3 格之间，HyperOS/MIUI Launcher 会按 minHeight 向上取整成 3 行
+  （ColorOS 优先 targetCell 所以看起来正常）；这里统一改成 110dp。
+
+  previewImage 是华为/荣耀、部分 vivo 选择器的回退预览（它们不实现 previewLayout）；
+  updatePeriodMillis 仅作 OEM 省电策略下的保底重画，精确刷新仍由课间 WorkManager 负责。
+
+  2.2.4：resizeMode 从 none 改成 horizontal|vertical。原来的 none + minResize==min
+  会让部分启动器（HyperOS 尤其明显）在拖放校验时直接拒绝落位，表现就是「加不到桌面」。
+  允许拉伸后卡片仍只显示两节（StudyWidget2x2 按 LocalSize 高度裁行），只是尺寸可调。
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="110dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:maxResizeWidth="250dp"
+    android:maxResizeHeight="250dp"
+    android:updatePeriodMillis="1800000"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:description="@string/widget_study_2x2_description"
+    android:previewImage="@drawable/widget_preview_2x2"
+    android:previewLayout="@layout/study_widget_2x2_preview"
+    android:initialLayout="@layout/glance_default_loading_layout" />
